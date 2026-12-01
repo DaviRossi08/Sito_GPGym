@@ -12,7 +12,7 @@ html {
     -webkit-forced-color-adjust: none;
 }
 
-/* ========== FIX OSCILLAZIONE SU MOBILE ========== */
+/* ========== FIX OSCILLAZIONE E OVERFLOW SU MOBILE ========== */
 html, body {
     overflow-x: hidden !important;
     width: 100%;
@@ -21,6 +21,7 @@ html, body {
 
 * {
     max-width: 100%;
+    box-sizing: border-box;
     forced-color-adjust: none !important;
     -webkit-forced-color-adjust: none !important;
 }
@@ -28,25 +29,70 @@ html, body {
 img, video, iframe {
     max-width: 100%;
     height: auto;
+    display: block;
 }
 
 body {
     font-family: 'Inter', system-ui, sans-serif;
     background-color: #000;
     color: #fff;
+    font-size: clamp(15px, 2.8vw, 16px);
+    line-height: 1.55;
 }
 
+/* ========== TITOLI – dimensione originale, si riducono solo se necessario ========== */
 .title-font {
     font-family: 'Montserrat', sans-serif;
     font-size: 2.5rem;
     font-weight: 900;
     letter-spacing: 2px;
+    line-height: 1.15;
+}
+
+/* Riduzione molto leggera e solo su schermi stretti */
+@media (max-width: 420px) {
+    .title-font {
+        font-size: 2.25rem !important;
+        letter-spacing: 1.6px;
+    }
+}
+
+@media (max-width: 360px) {
+    .title-font {
+        font-size: 2.05rem !important;
+        letter-spacing: 1.4px;
+    }
+}
+
+/* Titolo Hero più grande */
+.hero-title {
+    font-size: 3.2rem !important;          /* telefono */
+    letter-spacing: 1.5px;
+}
+
+@media (min-width: 640px) {
+    .hero-title {
+        font-size: 4rem !important;        /* tablet */
+    }
+}
+
+@media (min-width: 768px) {
+    .hero-title {
+        font-size: 4.8rem !important;      /* desktop → grande come prima */
+    }
+}
+
+@media (max-width: 380px) {
+    .hero-title {
+        font-size: 2.7rem !important;      /* telefoni molto stretti */
+    }
 }
 
 h1, h2, h3, h4, h5, h6 {
     font-family: 'Montserrat', sans-serif;
     font-weight: 900;
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
+    line-height: 1.2;
 }
 
 .hero-bg {
@@ -74,6 +120,13 @@ h1, h2, h3, h4, h5, h6 {
     transition: all 0.4s ease;
 }
 
+/* Su mobile togliamo l’effetto hover di sollevamento */
+@media (max-width: 767px) {
+    .neon-card {
+        transform: none !important;
+    }
+}
+
 .btn-sub {
     background: transparent;
     border: 2px solid #fff;
@@ -98,24 +151,7 @@ h1, h2, h3, h4, h5, h6 {
     }
 }
 
-/* ========== EFFETTI NEON E HOVER SOLO SU COMPUTER ========== */
-@media (hover: hover) and (pointer: fine) {
-    .neon-card:hover {
-        box-shadow: 0 0 35px -5px #FF6200,
-                    0 0 60px -10px #FF6200;
-        transform: translateY(-8px);
-    }
-
-    .btn-sub:hover {
-        background: var(--accent);
-        border-color: var(--accent);
-        color: white;
-        box-shadow: 0 0 25px #FF6200;
-        transform: translateY(-2px);
-    }
-}
-
-/* ========== EFFETTO TEMPORANEO SU MOBILE (solo i tasti) ========== */
+/* ========== EFFETTO TEMPORANEO SU MOBILE ========== */
 @media (hover: none) {
     .btn-sub:active {
         background: var(--accent);
@@ -126,20 +162,20 @@ h1, h2, h3, h4, h5, h6 {
     }
 }
 
-/* ========== STEP NUMBER - PROTEZIONE FORTE CONTRO MODALITÀ NOTTE ========== */
+/* ========== STEP NUMBER ========== */
 .step-number {
     background-color: #FF6200 !important;
     background-image: linear-gradient(#FF6200, #FF6200) !important;
     color: white !important;
     font-weight: bold;
-    width: 42px;
-    height: 42px;
+    width: 38px;
+    height: 38px;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 10px;
-    font-size: 18px;
-    margin-right: 12px;
+    font-size: 16px;
+    margin-right: 10px;
     line-height: 1;
     flex-shrink: 0;
     forced-color-adjust: none !important;
@@ -155,39 +191,58 @@ h1, h2, h3, h4, h5, h6 {
     }
 }
 
-/* Carousel */
-.carousel {
-    overflow: hidden;
-    position: relative;
-}
-.carousel-inner {
-    display: flex;
-    transition: transform 0.5s ease;
+/* ========== GRIGLIE RESPONSIVE ========== */
+.grid {
+    display: grid;
+    gap: 1.5rem;
 }
 
-/* Logo navbar */
+/* Mobile: sempre 1 colonna */
+@media (max-width: 767px) {
+    .grid.md\:grid-cols-3,
+    .grid.md\:grid-cols-2,
+    .grid.grid-cols-3,
+    .grid.grid-cols-2 {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Tablet e medi: SEMPRE 2 colonne (risolve il 2+1 di Corsi e Servizi) */
+@media (min-width: 768px) and (max-width: 1100px) {
+    .grid.md\:grid-cols-3 {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+/* ========== LOGO NAVBAR ========== */
 .logo-nav {
-    height: 80px;
+    height: clamp(52px, 12vw, 80px);
     width: auto;
     object-fit: contain;
 }
 
-/* Loghi marche attrezzi */
+/* ========== LOGO MARCHE ========== */
 .brand-box {
     width: 100%;
-    height: 180px;
+    height: 140px;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
+@media (min-width: 768px) {
+    .brand-box {
+        height: 180px;
+    }
+}
+
 .brand-img {
-    max-width: 120%;
+    max-width: 110%;
     max-height: 100%;
     object-fit: contain;
 }
 
-/* Freccetta laterale */
+/* ========== BACK TO TOP ========== */
 #backToTop {
     opacity: 0;
     transition: opacity 0.3s ease;
@@ -197,10 +252,10 @@ h1, h2, h3, h4, h5, h6 {
     opacity: 1;
 }
 
-/* Icona quadrata accanto ai titoli dei riquadri - PROTEZIONE FORTE */
+/* ========== ICONA QUADRATA ========== */
 .title-icon {
-    width: 42px;
-    height: 42px;
+    width: 38px;
+    height: 38px;
     border-radius: 10px;
     overflow: hidden;
     flex-shrink: 0;
@@ -233,22 +288,133 @@ footer a {
     outline: none;
 }
 
-/* Solo su PC → arancione al passaggio del mouse */
 @media (hover: hover) and (pointer: fine) {
     footer a:hover {
         color: #FF6200;
     }
 }
 
-/* Solo su mobile → arancione solo mentre premi */
 @media (hover: none) {
     footer a:active {
         color: #FF6200;
     }
 }
 
-/* Quando torni sul sito il colore torna subito bianco */
 footer a:focus,
 footer a:focus-visible {
     color: white;
+}
+
+/* =====================================================
+   SPAZIATURA LATERALE – NON SI ATTACCANO MAI AI BORDI
+   ===================================================== */
+
+.max-w-7xl {
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+}
+
+@media (max-width: 480px) {
+    .max-w-7xl {
+        padding-left: 1.1rem !important;
+        padding-right: 1.1rem !important;
+    }
+}
+
+@media (min-width: 640px) {
+    .max-w-7xl {
+        padding-left: 1.75rem !important;
+        padding-right: 1.75rem !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    .max-w-7xl {
+        padding-left: 2rem !important;
+        padding-right: 2rem !important;
+    }
+}
+
+/* ========== MIGLIORAMENTI GENERALI SU MOBILE ========== */
+@media (max-width: 767px) {
+
+    .grid {
+        gap: 1.4rem !important;
+    }
+
+    .neon-card p,
+    .glass p {
+        font-size: 0.95rem;
+        line-height: 1.55;
+    }
+
+    .neon-card h3 {
+        font-size: 1.15rem !important;
+    }
+
+    .btn-sub.px-12 {
+        padding-left: 1.75rem !important;
+        padding-right: 1.75rem !important;
+        padding-top: 0.9rem !important;
+        padding-bottom: 0.9rem !important;
+        font-size: 1rem !important;
+    }
+}
+
+/* Schermi estremamente stretti */
+@media (max-width: 380px) {
+    body {
+        font-size: 14.5px;
+    }
+
+    .neon-card h3 {
+        font-size: 1.05rem !important;
+    }
+
+    .step-number,
+    .title-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+        margin-right: 8px;
+    }
+
+    .max-w-7xl {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+}
+
+
+/* ===== Centratura intelligente degli ultimi riquadri ===== */
+
+/* ===== Centratura intelligente degli ultimi riquadri ===== */
+
+/* Tablet (2 colonne): centra l'ultimo riquadro se rimane solo */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .servizi-grid > :last-child {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - 0.75rem);
+        max-width: 420px;
+    }
+}
+
+/* Desktop (3 colonne): centra le ultime DUE card affiancate */
+@media (min-width: 1024px) {
+    .servizi-grid {
+        grid-template-columns: repeat(6, 1fr) !important;
+    }
+
+    .servizi-grid > * {
+        grid-column: span 2;
+    }
+
+    /* Le ultime due vengono posizionate al centro */
+    .servizi-grid > :nth-child(4) {
+        grid-column: 2 / 4;
+    }
+    .servizi-grid > :nth-child(5) {
+        grid-column: 4 / 6;
+    }
 }

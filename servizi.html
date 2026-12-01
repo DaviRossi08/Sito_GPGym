@@ -41,11 +41,11 @@
         </div>
         <div class="flex flex-col px-8 space-y-8 text-2xl font-medium">
             <a href="index.html" onclick="toggleMenu()" class="hover:text-orange-400 py-2">Home</a>
+            <a href="chi_siamo.html" onclick="toggleMenu()" class="hover:text-orange-400 py-2">Chi siamo</a>
             <a href="offerta.html" onclick="toggleMenu()" class="hover:text-orange-400 py-2">Offerta</a>
             <a href="servizi.html" onclick="toggleMenu()" class="hover:text-orange-400 py-2">Servizi</a>
             <a href="corsi.html" onclick="toggleMenu()" class="hover:text-orange-400 py-2">Corsi</a>
-            <a href="contatti.html" onclick="toggleMenu()" class="hover:text-orange-400 py-2">Contatti</a>
-            <a href="dove-trovarci.html" onclick="toggleMenu()" class="hover:text-orange-400 py-2">Dove trovarci</a>
+            <a href="dove_trovarci.html" onclick="toggleMenu()" class="hover:text-orange-400 py-2">Dove trovarci</a>
         </div>
     </div>
 
@@ -60,12 +60,12 @@
                 La nostra struttura
             </h2>
 
-            <!-- RIGA SUPERIORE: 3 riquadri -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+            <!-- TUTTI I 5 RIQUADRI IN UNA SOLA GRIGLIA -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 servizi-grid">
 
                 <!-- Riquadro 1 -->
                 <div class="glass neon-card rounded-3xl overflow-hidden border border-transparent">
-                    <img src="https://picsum.photos/id/1015/800/500" alt="Zona pesi" class="w-full h-48 object-cover">
+                    <img src="img/Weight_duty.jpg" alt="Zona pesi" class="w-full h-54 object-cover">
                     <div class="p-6">
                         <h3 class="text-xl md:text-2xl font-semibold mb-3 flex items-center gap-4">
                             <span class="title-icon">
@@ -81,7 +81,7 @@
 
                 <!-- Riquadro 2 -->
                 <div class="glass neon-card rounded-3xl overflow-hidden border border-transparent">
-                    <img src="https://picsum.photos/id/201/800/500" alt="Cardio" class="w-full h-48 object-cover">
+                    <img src="img/Tonificazione_isotonica.jpg" alt="Tonificazione" class="w-full h-54 object-cover">
                     <div class="p-6">
                         <h3 class="text-xl md:text-2xl font-semibold mb-3 flex items-center gap-4">
                             <span class="title-icon">
@@ -97,7 +97,7 @@
 
                 <!-- Riquadro 3 -->
                 <div class="glass neon-card rounded-3xl overflow-hidden border border-transparent">
-                    <img src="https://picsum.photos/id/866/800/500" alt="Functional" class="w-full h-48 object-cover">
+                    <img src="img/Cardiofitness_e_dimagrimento.jpg" alt="Cardio" class="w-full h-54 object-cover">
                     <div class="p-6">
                         <h3 class="text-xl md:text-2xl font-semibold mb-3 flex items-center gap-4">
                             <span class="title-icon">
@@ -111,14 +111,9 @@
                     </div>
                 </div>
 
-            </div>
-
-            <!-- RIGA INFERIORE: 2 riquadri della STESSA larghezza di quelli sopra -->
-            <div class="flex flex-col md:flex-row justify-center gap-6 md:gap-8 mt-6 md:mt-8">
-                
                 <!-- Riquadro 4 -->
-                <div class="glass neon-card rounded-3xl overflow-hidden border border-transparent w-full md:w-[calc(33.333%-1.5rem)]">
-                    <img src="https://picsum.photos/id/64/800/500" alt="Medical" class="w-full h-48 object-cover">
+                <div class="glass neon-card rounded-3xl overflow-hidden border border-transparent">
+                    <img src="img/Medical_fitness.jpg" alt="Medical" class="w-full h-54 object-cover">
                     <div class="p-6">
                         <h3 class="text-xl md:text-2xl font-semibold mb-3 flex items-center gap-4">
                             <span class="title-icon">
@@ -133,8 +128,8 @@
                 </div>
 
                 <!-- Riquadro 5 -->
-                <div class="glass neon-card rounded-3xl overflow-hidden border border-transparent w-full md:w-[calc(33.333%-1.5rem)]">
-                    <img src="https://picsum.photos/id/1005/800/500" alt="Postura" class="w-full h-48 object-cover">
+                <div class="glass neon-card rounded-3xl overflow-hidden border border-transparent">
+                    <img src="img/Postura_e_bilanciamento.jpg" alt="Postura" class="w-full h-54 object-cover">
                     <div class="p-6">
                         <h3 class="text-xl md:text-2xl font-semibold mb-3 flex items-center gap-4">
                             <span class="title-icon">
@@ -167,12 +162,10 @@
     </footer>
 
     <script>
-        // Scroll in alto al caricamento
         window.addEventListener("load", () => {
             window.scrollTo(0, 0);
         });
 
-        // Menu mobile
         const hamburger = document.getElementById('hamburger');
         const mobileMenu = document.getElementById('mobile-menu');
         let isOpen = false;
@@ -208,7 +201,6 @@
             toggleMenu();
         });
 
-        // Bottone torna su
         const backToTop = document.createElement("button");
         backToTop.id = "backToTop";
         backToTop.innerHTML = "↑";
