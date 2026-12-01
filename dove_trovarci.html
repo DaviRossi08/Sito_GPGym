@@ -52,7 +52,7 @@
 
     <!-- SEZIONE PRINCIPALE -->
     <section class="pt-28 pb-28 md:pt-32 md:pb-36 relative overflow-hidden"
-        style="background: linear-gradient(rgba(0,0,0,0.78), rgba(0,0,0,0.88)), url('img/Gym_BW5.jpg') center/cover no-repeat fixed;">
+        style="background: linear-gradient(rgba(0,0,0,0.78), rgba(0,0,0,0.88)), url('img/Gym_BW5.jpg') center/cover no-repeat;">
         
         <div class="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
             
@@ -157,12 +157,10 @@
     </footer>
 
     <script>
-        // Scroll in alto al caricamento
         window.addEventListener("load", () => {
             window.scrollTo(0, 0);
         });
 
-        // Menu mobile
         const hamburger = document.getElementById('hamburger');
         const mobileMenu = document.getElementById('mobile-menu');
         let isOpen = false;
@@ -198,7 +196,6 @@
             toggleMenu();
         });
 
-        // Bottone torna su
         const backToTop = document.createElement("button");
         backToTop.id = "backToTop";
         backToTop.innerHTML = "↑";
